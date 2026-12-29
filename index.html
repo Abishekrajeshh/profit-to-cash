@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="See how a home care agency can make a profit and still run out of cash, and which change helps most.">
+<title>Profit to Cash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fbfbfa;--card:#fff;--ink:#17282c;--soft:#5f6c6f;--line:#e6e8e6;--quiet:#c3cac9;--up:#2a78d6;--down:#e34948;--btn:#1f2324;--btnink:#fff;--warn:#fff3d6;--warnline:#d9a520;--err:#a82424;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#181a1a;--card:#1f2121;--ink:#e9ecea;--soft:#a3adab;--line:#343938;--quiet:#5a6462;--up:#3987e5;--down:#e66767;--btn:#edf1f4;--btnink:#10161b;--warn:#332a12;--warnline:#c4972a;--err:#ff9c9c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:920px;margin:auto;padding:0 20px}
+header{padding-top:36px}
+h1{font-size:1.65rem;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px;font-weight:500}
+h2{font-size:1.1rem;font-weight:600;margin:0 0 4px}
+h3{font-size:1rem;font-weight:600;margin:0}
+p{margin:0 0 12px;max-width:66ch}.soft{color:var(--soft)}
+.lead{margin:0}
+section{margin:34px 0}
+button,.file{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
+button.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.link{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+:focus-visible,.file:focus-within{outline:3px solid var(--up);outline-offset:2px}
+input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+input[type=number]{width:8.5em;font-variant-numeric:tabular-nums}input[type=range]{padding:0;accent-color:var(--ink);width:100%}
+textarea{width:100%;resize:vertical}
+[aria-invalid=true]{border-color:var(--err);outline:1px solid var(--err)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+.err{color:var(--err);white-space:pre-line}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:12px 0 0}.key i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 11px;font-size:13px;max-width:270px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px;margin-top:8px}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}.num{text-align:right;font-variant-numeric:tabular-nums}
+footer{padding-bottom:50px;font-size:14px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:18px}
+.fields label{display:block;font-weight:600}.fields input,.fields select{display:block;width:100%;margin-top:6px;font-weight:400}.fields small{display:block;color:var(--soft);font-weight:400;margin-top:5px}
+select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:14px 16px;margin:16px 0 0;max-width:none}
+.chart{overflow-x:auto}.chart svg{display:block;width:100%;min-width:680px;height:auto;font-family:inherit}
+.chart text{fill:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.chart text.v{fill:var(--ink);font-weight:600}
+.chart rect[data-tip]:hover{opacity:.8}
+td input{padding:6px 8px;border-radius:8px}td input[type=number]{width:100%;min-width:5.5em;text-align:right}td input[type=text]{width:100%;min-width:9em}
+td.num,th.num{padding-left:10px}tr.sum td{font-weight:600;border-bottom:0}tr.on td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+textarea.csv{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+.h{height:10px;border-radius:4px;min-width:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.panel{padding:16px}.fields{grid-template-columns:1fr 1fr}}
+table{min-width:0}table.wide{min-width:640px}
+button.link{background:none;text-align:left}
+.num+td:not(.num),.num+th:not(.num){padding-left:18px}
+</style>
+</head>
+<body>
+<header><h1>Profit to Cash</h1><p class="lead" id="lead" aria-live="polite"></p><p class="soft" id="sub"></p></header>
+<main>
+<section class="panel"><h2>Try a change</h2><div class="fields" id="globals" style="margin-top:12px"></div><div class="row" style="margin-top:16px"><button id="reset">Reset sample</button></div></section>
+<section><h2>Cash in the bank at each month end</h2><p class="soft">Red means you'd need money from somewhere else.</p><div class="panel"><div class="chart" id="chart"></div></div></section>
+<section><h2>Where the profit went</h2><p class="soft">From the cash you start with to the cash you end the year with.</p><div class="panel"><div class="chart" id="bridge"></div></div><p class="note" id="say"></p></section>
+<section><h2>What would help most</h2><p class="soft">One change at a time, with everything else as you set it above.</p><div id="fixes"></div></section>
+<section><h2>Who pays you, and how slowly</h2><p class="soft">Days run from the day of care to the day the money arrives.</p><div id="payers"></div><p class="err" id="mix" role="alert"></p></section>
+<section><h2>The rest of the business</h2><div class="fields" id="basics" style="margin-top:12px"></div></section>
+<section><h2>Month by month</h2><div id="months"></div><div class="row" style="margin-top:12px"><button id="save">Download month by month</button></div></section>
+<section><h2>How it's worked out</h2>
+<p><b>Profit</b> = care billed − amounts never paid − pay for caregivers − other care costs − office and overhead. It leaves out depreciation, interest and tax, so it's close to EBITDA.</p>
+<p><b>Cash in</b> follows each payer's delay. Care given evenly through a month and paid 45 days later arrives half in the next month and half in the one after.</p>
+<p><b>Change in cash</b> = profit − the rise in unpaid bills − equipment − loan payments.</p>
+<p>If you change the days to get paid, the change starts with care given in month 1. Older bills still arrive on the old schedule.</p>
+<p>It assumes 30-day months, a flat business before month 1, and that all costs are paid in the month they happen. Real payroll and supplier dates will move the answer, so check yours before using this for a decision.</p></section>
+</main>
+<footer><p>Sample data for demonstration. The agency and its numbers are made up, including the payment delays. Please don't enter patient information. Nothing you type leaves this tab, and nothing is saved when you close it.</p></footer>
+<script>
+// Small helpers shared by my finance apps.
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0);
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+
+// $38,900 or $1.24M. Direction is said in words, so these drop the sign.
+const money = (n, d = 0) => { n = Math.abs(n); return n >= 999500 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + n.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}); };
+// Accounting style for tables: brackets when negative.
+const acct = (n, d = 0) => { const t = '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}); return n < 0 && /[1-9]/.test(t) ? `(${t})` : t; };
+const pct = (n, d = 1) => (Math.abs(n) * 100).toFixed(d) + '%';
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+function table(heads, rows, sumRow) {
+  const cell = (c, t, i) => `<${t}${heads[i][0] === '#' ? ' class="num"' : ''}>${c}</${t}>`;
+  return `<div class="tbl"><table${heads.length > 4 ? ' class="wide"' : ''}><thead><tr>${heads.map((h, i) => cell(h.replace('#', ''), 'th', i)).join('')}</tr></thead><tbody>${
+    rows.map((r, n) => `<tr${sumRow && n === rows.length - 1 ? ' class="sum"' : ''}>${r.map((c, i) => cell(c, 'td', i)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const limits = a => (/step=/.test(a) ? '' : 'step="any" ') + (/min=/.test(a) ? '' : 'min="0" ') + a;
+const numIn = (k, v, label, a = '') => `<input type="number" ${limits(a)} data-k="${k}" value="${v}" aria-label="${esc(label)}">`;
+const textIn = (k, v, label) => `<input type="text" data-k="${k}" value="${esc(v)}" aria-label="${esc(label)}">`;
+const field = (k, v, label, hint = '', a = '') => `<label>${label}<input type="number" ${limits(a)} data-k="${k}" value="${v}">${hint ? `<small>${hint}</small>` : ''}</label>`;
+
+// Inputs carry data-k="path.in.state". A bad number is marked and the last good result stays.
+function bind(state, render) {
+  document.addEventListener('input', e => {
+    const el = e.target, k = el.dataset.k;
+    if (!k) return;
+    const path = k.split('.'), last = path.pop(), at = path.reduce((o, p) => o[p], state);
+    if (el.type === 'number') {
+      const bad = el.value.trim() === '' || !el.checkValidity();
+      el.toggleAttribute('aria-invalid', bad); if (bad) el.setAttribute('aria-invalid', 'true');
+      el.title = bad ? el.validationMessage || 'Enter a number' : '';
+      if (bad) return;
+      at[last] = +el.value;
+    } else at[last] = el.value;
+    render();
+  });
+}
+
+// Charts
+const niceMax = v => { const p = 10 ** Math.floor(Math.log10(v || 1)); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v * .9999); };
+const short = v => { const a = Math.abs(v), t = a >= 1e6 ? +(a / 1e6).toFixed(2) + 'M' : a >= 1e3 ? +(a / 1e3).toFixed(1) + 'K' : +a.toFixed(1); return v < 0 ? `($${t})` : '$' + t; };
+const svg = (h, label, body) => `<svg viewBox="0 0 860 ${h}" role="img" aria-label="${esc(label)}">${body}</svg>`;
+
+// steps: [{name, value, total}]. A total bar is drawn from the axis, the others float.
+function waterfall(host, steps, {upIsBad = false, label}) {
+  let run = 0;
+  const b = steps.map(s => { const from = s.total ? 0 : run; run = s.total ? s.value : run + s.value; return {...s, lo: Math.min(from, run), hi: Math.max(from, run)}; });
+  const moving = b.filter(s => !s.total), hi = Math.max(0, ...b.map(s => s.hi)), low = Math.min(...moving.map(s => s.lo), ...b.filter(s => s.total).map(s => s.value));
+  const cut = low > 0 && hi - low < hi * .4, base = cut ? low - (hi - low) * .35 : Math.min(0, low), H = 250, w = 860 / b.length;
+  const y = v => 26 + (hi - v) / ((hi - base) || 1) * (H - 26);
+  host.innerHTML = svg(H + 46, label, b.map((s, i) => {
+    const top = y(s.hi), bot = y(Math.max(s.total && cut ? base : s.lo, base)), x = i * w + w * .16, up = s.value >= 0;
+    const fill = s.total ? 'var(--soft)' : up !== upIsBad ? 'var(--up)' : 'var(--down)';
+    const words = s.name.split(' '), mid = Math.ceil(words.length / 2), lines = s.name.length > 13 && words.length > 1 ? [words.slice(0, mid).join(' '), words.slice(mid).join(' ')] : [s.name];
+    return `<rect x="${x}" y="${top}" width="${w * .68}" height="${Math.max(bot - top, 2)}" rx="3" fill="${fill}" data-tip="${esc(s.name + ': ' + acct(s.value))}"/>`
+      + `<text class="v" x="${i * w + w / 2}" y="${top - 8}" text-anchor="middle">${short(s.value)}</text>`
+      + lines.map((t, n) => `<text x="${i * w + w / 2}" y="${H + 18 + n * 16}" text-anchor="middle">${esc(t)}</text>`).join('');
+  }).join('') + `<line x1="0" x2="860" y1="${cut ? H : y(0)}" y2="${cut ? H : y(0)}" stroke="var(--line)"/>`)
+    + (cut ? `<p class="soft" style="font-size:14px;margin:8px 0 0">The axis starts at ${money(base)}, not zero, so the changes are easy to see.</p>` : '');
+}
+
+// Grouped columns, above and below zero.
+function columns(host, {labels, series, fmt = short, label, colorOf, target}) {
+  const all = series.flatMap(s => s.values), hi = niceMax(Math.max(0, target || 0, ...all)), neg = Math.min(0, ...all), lo = neg ? -niceMax(-neg) : 0, top = Math.max(...all) > 0 || !neg ? hi : 0;
+  const H = 240, L = 62, y = v => 14 + (top - v) / ((top - lo) || 1) * (H - 14), g = (860 - L) / labels.length, w = Math.min(g * .72 / series.length, 40);
+  const ticks = [...new Set([top, top / 2, 0, lo])];
+  host.innerHTML = svg(H + 30, label, ticks.map(t => `<line x1="${L}" x2="860" y1="${y(t)}" y2="${y(t)}" stroke="${t ? 'var(--line)' : 'var(--soft)'}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join('')
+    + labels.map((n, i) => series.map((s, j) => { const v = s.values[i], x = L + i * g + (g - w * series.length) / 2 + j * w;
+      return `<rect x="${x + 1}" y="${Math.min(y(v), y(0))}" width="${w - 2}" height="${Math.max(Math.abs(y(v) - y(0)), 1)}" rx="3" fill="${colorOf ? colorOf(v, i) : s.color}" data-tip="${esc(`${n}, ${s.name}: ${fmt(v)}`)}"/>`; }).join('')
+      + `<text x="${L + i * g + g / 2}" y="${H + 20}" text-anchor="middle">${esc(n)}</text>`).join('')
+    + (target ? `<line x1="${L}" x2="860" y1="${y(target)}" y2="${y(target)}" stroke="var(--ink)" stroke-dasharray="5 4"/>` : ''));
+}
+const key = items => `<p class="key">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</p>`;
+
+const tip = document.createElement('div'); tip.id = 'tip'; tip.hidden = true; document.body.append(tip);
+document.addEventListener('pointermove', e => { const t = e.target.closest?.('[data-tip]'); tip.hidden = !t; if (t) { tip.textContent = t.dataset.tip; tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = e.clientY + 16 + 'px'; } });
+
+// CSV out
+function toCSV(rows) { return '\uFEFF' + rows.map(r => r.map(c => { c = String(c); if (/^[=+\-@\t\r]/.test(c) && isNaN(c)) c = "'" + c; return /[",\n\r]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c; }).join(',')).join('\r\n'); }
+function save(name, rows) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toCSV(rows)], {type: 'text/csv'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+const N = 12;
+const SAMPLE = {growth: 3, days: 0, equip: 120000, equipMonth: 4, revenue: 1000000, unpaid: 2, labor: 74, other: 6, fixed: 140000, loan: 8000, cash: 90000,
+  payers: [{name: 'Medicaid managed care', share: 50, days: 60}, {name: 'Medicare', share: 35, days: 35}, {name: 'Private pay', share: 15, days: 20}]};
+const copy = o => JSON.parse(JSON.stringify(o));
+const total = a => a.reduce((t, x) => t + x, 0);
+const mixOf = s => total(s.payers.map(p => p.share));
+// A change in payment days applies to care from month 1 on. Older bills keep their old delay.
+const delay = (p, s, m) => Math.max(0, p.days + (m >= 1 ? s.days : 0)) / 30;
+
+// Care billed in month m. Month 0 and earlier are flat at the starting level.
+const billed = (s, m) => s.revenue * (1 + s.growth / 100) ** Math.max(0, m);
+function run(s) {
+  const keep = 1 - s.unpaid / 100, out = [];
+  let cash = s.cash, owed = s.revenue * keep * total(s.payers.map(p => p.share / 100 * delay(p, s, 0)));
+  for (let m = 1; m <= N; m++) {
+    const gross = billed(s, m), net = gross * keep, care = gross * (s.labor + s.other) / 100, profit = net - care - s.fixed;
+    const got = total(s.payers.map(p => { let t = 0;
+      for (let c = m - 20; c <= m; c++) { const d = delay(p, s, c), k = Math.floor(d), f = d - k; if (m === c + k) t += (1 - f) * billed(s, c); if (m === c + k + 1) t += f * billed(s, c); }
+      return t * keep * p.share / 100; }));
+    const equip = m === s.equipMonth ? s.equip : 0, change = got - care - s.fixed - equip - s.loan;
+    owed += net - got; cash += change;
+    out.push({m, gross, net, costs: care + s.fixed, profit, got, equip, loan: s.loan, change, cash, owed});
+  }
+  const low = out.reduce((a, b) => b.cash < a.cash ? b : a), start = out[0].owed - out[0].net + out[0].got;
+  return {out, low, profit: total(out.map(x => x.profit)), owedRise: out[N - 1].owed - start, equip: total(out.map(x => x.equip)), loan: total(out.map(x => x.loan)), end: out[N - 1].cash, need: Math.max(0, -low.cash), firstShort: out.find(x => x.cash < -.5)};
+}
+let state = copy(SAMPLE);
+const range = (k, v, label, hint, a) => `<label>${label}<input type="number" ${a} data-k="${k}" value="${v}"><small>${hint}</small></label>`;
+function drawInputs() {
+  $('#globals').innerHTML = range('growth', state.growth, 'Growth each month, %', 'Try 0, then 6', 'min="-20" max="20" step="any"') + range('days', state.days, 'Get paid sooner or later, days', 'Use -10 for ten days sooner', 'min="-90" max="180" step="any"') + range('equip', state.equip, 'Equipment you buy', 'Paid in full, once', 'min="0" step="any"') + range('equipMonth', state.equipMonth, 'Month you pay for it', '1 to 12', 'min="1" max="12" step="1"');
+  $('#payers').innerHTML = table(['Payer', '#Share of care, %', '#Days to get paid'], state.payers.map((p, i) => [textIn(`payers.${i}.name`, p.name, 'Payer name'), numIn(`payers.${i}.share`, p.share, p.name + ' share', 'max="100"'), numIn(`payers.${i}.days`, p.days, p.name + ' days', 'max="365"')]));
+  $('#basics').innerHTML = field('cash', state.cash, 'Cash you start with') + field('revenue', state.revenue, 'Care billed a month', 'Before growth') + field('unpaid', state.unpaid, 'Never paid, %', 'Denied or written off', 'max="100"') + field('labor', state.labor, 'Caregiver pay, % of billing', '', 'max="200"') + field('other', state.other, 'Other care costs, %', '', 'max="200"') + field('fixed', state.fixed, 'Office and overhead a month') + field('loan', state.loan, 'Loan payment a month', 'Paying back what you borrowed');
+}
+function render() {
+  const mix = mixOf(state), ok = Math.abs(mix - 100) < .01;
+  $('#mix').textContent = ok ? '' : `The shares add up to ${+mix.toFixed(2)}%. They need to add up to 100% before the results update.`;
+  $('#save').disabled = !ok; if (!ok) return;
+  const r = run(state), good = r.profit >= 0;
+  $('#lead').textContent = `${good ? `You make ${money(r.profit)} in profit this year` : `You lose ${money(r.profit)} this year`}, ${r.firstShort ? `${good ? 'but' : 'and'} you run out of cash in month ${r.firstShort.m}.` : 'and cash never runs out.'}`;
+  $('#sub').textContent = r.need > .5 ? `The lowest point is month ${r.low.m}, when you're ${money(r.need)} short.` : `The lowest point is month ${r.low.m}, with ${money(r.low.cash)} in the bank.`;
+  columns($('#chart'), {labels: r.out.map(x => 'M' + x.m), series: [{name: 'cash at month end', values: r.out.map(x => x.cash)}], colorOf: v => v < 0 ? 'var(--down)' : 'var(--up)', label: 'Cash in the bank at the end of each month'});
+  waterfall($('#bridge'), [{name: 'Cash at start', value: state.cash, total: true}, {name: 'Profit', value: r.profit}, {name: r.owedRise >= 0 ? 'More unpaid bills' : 'Fewer unpaid bills', value: -r.owedRise}, {name: 'Equipment', value: -r.equip}, {name: 'Loan payments', value: -r.loan}, {name: 'Cash at end', value: r.end, total: true}], {label: 'Steps from starting cash to ending cash'});
+  const day = state.revenue * (1 - state.unpaid / 100) / 30;
+  $('#say').textContent = r.owedRise > .5 ? `${money(r.owedRise)} went into bills nobody has paid yet. ${good && r.profit > 0 ? `That is ${pct(r.owedRise / r.profit, 0)} of the year's profit. ` : ''}At today's size, each day of waiting ties up about ${money(day)}.` : `Unpaid bills didn't grow, so they took no cash this year. At today's size, each day of waiting ties up about ${money(day)}.`;
+  const t = (name, f) => { const s = copy(state); f(s); const x = run(s); return {name, x}; };
+  const list = [t('Get paid 5 days sooner', s => s.days -= 5), t('Get paid 10 days sooner', s => s.days -= 10), t('Grow half as fast', s => s.growth /= 2)];
+  if (state.equip > 0) list.push(t('Skip the equipment', s => s.equip = 0));
+  list.sort((a, b) => b.x.low.cash - a.x.low.cash);
+  $('#fixes').innerHTML = table(['Change', '#Profit for the year', '#Lowest cash', '#Better by'], [['As you have it now', acct(r.profit), acct(r.low.cash), ''], ...list.map(({name, x}) => [name, acct(x.profit), acct(x.low.cash), acct(x.low.cash - r.low.cash)])]);
+  $('#months').innerHTML = table(['Month', '#Care billed', '#Profit', '#Cash in', '#Change in cash', '#Cash at end', '#Owed to you'], r.out.map(x => [x.m, acct(x.gross), acct(x.profit), acct(x.got), acct(x.change), acct(x.cash), acct(x.owed)]));
+}
+$('#reset').onclick = () => { for (const k in SAMPLE) state[k] = copy(SAMPLE[k]); drawInputs(); render(); };
+$('#save').onclick = () => save('profit-to-cash.csv', [['Month', 'Care billed', 'Profit', 'Cash in', 'Costs paid', 'Equipment', 'Loan payment', 'Change in cash', 'Cash at end', 'Owed to you'], ...run(state).out.map(x => [x.m, ...[x.gross, x.profit, x.got, x.costs, x.equip, x.loan, x.change, x.cash, x.owed].map(v => v.toFixed(2))])]);
+drawInputs(); bind(state, render); render();
+</script>
+</body>
+</html>
